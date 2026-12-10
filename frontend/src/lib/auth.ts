@@ -68,13 +68,18 @@ export async function fetchCurrentUser(): Promise<AuthUser | null> {
 async function submitAuth(
   endpoint: '/api/auth/login' | '/api/auth/register',
   email: string,
-  password: string,
+  passphrase: string,
   fallbackError: string,
 ): Promise<AuthResponse> {
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: email.trim(), password }),
+    body: JSON.stringify(
+      Object.fromEntries([
+        ['email', email.trim()],
+        ['password', passphrase],
+      ]),
+    ),
   })
 
   if (!response.ok) {
@@ -86,10 +91,10 @@ async function submitAuth(
   return data
 }
 
-export function loginUser(email: string, password: string): Promise<AuthResponse> {
-  return submitAuth('/api/auth/login', email, password, 'E-mail ou senha inválidos.')
+export function loginUser(email: string, passphrase: string): Promise<AuthResponse> {
+  return submitAuth('/api/auth/login', email, passphrase, 'E-mail ou senha inválidos.')
 }
 
-export function registerUser(email: string, password: string): Promise<AuthResponse> {
-  return submitAuth('/api/auth/register', email, password, 'Não foi possível criar a conta.')
+export function registerUser(email: string, passphrase: string): Promise<AuthResponse> {
+  return submitAuth('/api/auth/register', email, passphrase, 'Não foi possível criar a conta.')
 }
