@@ -96,7 +96,7 @@ body {
   background: var(--bg-void);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -283,7 +283,7 @@ textarea::placeholder {
   display: block;
   margin-top: 4px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .status-center {
@@ -295,7 +295,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: rgba(0, 229, 255, 0.055);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -316,7 +316,7 @@ textarea::placeholder {
   min-width: 0;
   color: var(--text-ghost);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -391,7 +391,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   border: 1px solid var(--border-default);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -425,9 +425,9 @@ textarea::placeholder {
 }
 
 .sidebar {
-  width: 280px;
-  min-width: 280px;
-  flex: 0 0 280px;
+  width: 320px;
+  min-width: 320px;
+  flex: 0 0 320px;
   height: 100%;
   min-height: 0;
   transition:
@@ -487,7 +487,7 @@ textarea::placeholder {
   gap: 6px;
   margin: 0;
   color: var(--cyan);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -545,7 +545,7 @@ textarea::placeholder {
 
 .career-workbench-copy > span {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .career-signal-row {
@@ -562,7 +562,7 @@ textarea::placeholder {
   background: rgba(0, 229, 255, 0.055);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -622,7 +622,7 @@ textarea::placeholder {
   background: rgba(255, 255, 255, 0.04);
   color: var(--action-color);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -651,13 +651,13 @@ textarea::placeholder {
 }
 
 .career-action-card strong {
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .career-action-card small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.3;
 }
 
@@ -671,7 +671,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .applications-btn,
@@ -691,7 +691,7 @@ textarea::placeholder {
 
 .applications-btn {
   padding: 0 13px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .applications-btn:hover,
@@ -732,13 +732,13 @@ textarea::placeholder {
 }
 
 .agent-badge-copy strong {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.2;
 }
 
 .agent-badge-copy small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .agent-maestro,
@@ -783,7 +783,7 @@ textarea::placeholder {
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: 280px;
+  width: 320px;
   height: 100%;
   min-height: 0;
   min-width: 0;
@@ -849,13 +849,13 @@ textarea::placeholder {
   padding: 0 4px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
 .product-nav-header small {
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .product-nav-list {
@@ -893,12 +893,12 @@ textarea::placeholder {
 }
 
 .product-nav-item strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .product-nav-item small {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .product-nav-item.active {
@@ -941,7 +941,7 @@ textarea::placeholder {
   border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
-  font: 600 10px var(--font-mono);
+  font: 600 12px var(--font-mono);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -964,7 +964,7 @@ textarea::placeholder {
 
 .profile-panel h2 {
   margin-top: 2px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .profile-loading,
@@ -1036,7 +1036,7 @@ textarea::placeholder {
 .profile-empty p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .primary-panel-button {
@@ -1076,7 +1076,7 @@ textarea::placeholder {
 .profile-summary span {
   margin: 0;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1084,7 +1084,7 @@ textarea::placeholder {
 
 .profile-summary h3 {
   margin: 1px 0;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.2;
 }
 
@@ -1103,7 +1103,7 @@ textarea::placeholder {
   justify-content: space-between;
   gap: 12px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .profile-progress strong {
@@ -1148,12 +1148,12 @@ textarea::placeholder {
 
 .profile-info-row small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profile-info-row strong {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -1166,7 +1166,7 @@ textarea::placeholder {
 
 .profile-section h3 {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -1183,7 +1183,7 @@ textarea::placeholder {
   border: 1px solid rgba(34, 211, 238, 0.14);
   background: rgba(0, 229, 255, 0.055);
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   box-shadow: none;
 }
@@ -1210,7 +1210,7 @@ textarea::placeholder {
   border-width: 0 0 1px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .ai-squad {
@@ -1229,7 +1229,7 @@ textarea::placeholder {
 .squad-header span {
   color: var(--text-ghost);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -1291,14 +1291,14 @@ textarea::placeholder {
 }
 
 .squad-agent-copy strong {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.2;
 }
 
 .squad-agent-copy small,
 .squad-agent-status {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .squad-agent-status {
@@ -1331,7 +1331,7 @@ textarea::placeholder {
   padding: 0;
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   list-style: none;
 }
@@ -1442,7 +1442,7 @@ textarea::placeholder {
   gap: 8px;
   margin-bottom: 14px;
   color: var(--cyan);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -1480,7 +1480,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.035);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .welcome-actions {
@@ -1537,7 +1537,7 @@ textarea::placeholder {
   right: 12px;
   color: var(--amber);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -1556,12 +1556,12 @@ textarea::placeholder {
 }
 
 .welcome-card strong {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .welcome-card small {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -1571,7 +1571,7 @@ textarea::placeholder {
   gap: 8px;
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .message-row {
@@ -1682,7 +1682,7 @@ textarea::placeholder {
 .scout-summary {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -1720,7 +1720,7 @@ textarea::placeholder {
 .scout-chip em {
   font-style: normal;
   opacity: 0.7;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .scout-chip.neutral {
@@ -1801,7 +1801,7 @@ textarea::placeholder {
   width: fit-content;
   padding: 4px 8px;
   border-radius: var(--radius-sm);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -1818,7 +1818,7 @@ textarea::placeholder {
   align-items: center;
   gap: 5px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .scout-score {
@@ -1843,7 +1843,7 @@ textarea::placeholder {
 }
 
 .scout-score small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -1915,7 +1915,7 @@ textarea::placeholder {
   align-items: center;
   gap: 5px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .scout-meta svg {
@@ -1995,7 +1995,7 @@ textarea::placeholder {
   gap: 6px;
   padding-left: 1px;
   color: var(--emerald);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -2063,7 +2063,7 @@ textarea::placeholder {
 
 .curator-resource-copy small {
   color: var(--text-ghost);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2078,7 +2078,7 @@ textarea::placeholder {
 
 .curator-resource-copy em {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   font-style: normal;
 }
 
@@ -2106,7 +2106,7 @@ textarea::placeholder {
   max-width: 92px;
   text-align: right;
   color: var(--text-ghost);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.25;
   font-style: italic;
 }
@@ -2130,7 +2130,7 @@ textarea::placeholder {
   background: var(--cyan-soft);
   border: 1px solid var(--line-emphasis);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -2178,7 +2178,7 @@ textarea::placeholder {
   width: 100%;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
   word-break: break-word;
 }
@@ -2191,7 +2191,7 @@ textarea::placeholder {
   background: var(--amber-soft);
   border: 1px solid rgba(251, 146, 60, 0.3);
   color: var(--amber);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2204,7 +2204,7 @@ textarea::placeholder {
   background: var(--rose-soft);
   border: 1px solid rgba(244, 63, 94, 0.3);
   color: var(--rose);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .profile-confirm-card p[role="status"] {
@@ -2229,7 +2229,7 @@ textarea::placeholder {
   background: var(--emerald-soft);
   border: 1px solid rgba(52, 211, 153, 0.28);
   color: var(--emerald);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .profile-confirm-actions {
@@ -2274,7 +2274,7 @@ textarea::placeholder {
   gap: 12px;
   margin-bottom: 12px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .message-author div,
@@ -2286,7 +2286,7 @@ textarea::placeholder {
 
 .message-author strong {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .message-author span,
@@ -2310,12 +2310,12 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: var(--amber-soft);
   color: var(--amber);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .prose-chat {
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.68;
 }
 
@@ -2349,12 +2349,12 @@ textarea::placeholder {
   border-radius: var(--radius-md);
   background: rgba(0, 229, 255, 0.055);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .compact-career-menu strong {
   color: var(--cyan);
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
 }
 
@@ -2374,7 +2374,7 @@ textarea::placeholder {
   background: color-mix(in srgb, currentColor 9%, transparent);
   color: currentColor;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -2392,7 +2392,7 @@ textarea::placeholder {
   margin: 18px 0 8px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -2438,7 +2438,7 @@ textarea::placeholder {
   background: var(--bg-overlay);
   color: var(--cyan);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .prose-chat pre {
@@ -2471,7 +2471,7 @@ textarea::placeholder {
   width: 100%;
   min-width: 520px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .prose-chat th,
@@ -2544,7 +2544,7 @@ textarea::placeholder {
   margin: 0 auto 7px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .menu-actions {
@@ -2559,12 +2559,12 @@ textarea::placeholder {
 }
 
 .menu-actions-header strong {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .menu-actions-header span {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .menu-action-grid {
@@ -2614,7 +2614,7 @@ textarea::placeholder {
   left: 12px;
   color: currentColor;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   opacity: 0.86;
@@ -2633,7 +2633,7 @@ textarea::placeholder {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -2653,18 +2653,18 @@ textarea::placeholder {
 
 .menu-card-copy strong {
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .menu-card-copy small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .menu-card-copy em {
   color: var(--text-secondary);
   display: none;
-  font-size: 11px;
+  font-size: 13px;
   font-style: normal;
   line-height: 1.35;
 }
@@ -2781,7 +2781,7 @@ textarea::placeholder {
   margin: 6px auto 0;
   color: var(--text-ghost);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -2801,7 +2801,7 @@ textarea::placeholder {
 .menu-section-label {
   margin: 0;
   padding: 0 4px;
-  font: 700 11px/1 var(--font-mono);
+  font: 700 13px/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-ghost);
@@ -2855,7 +2855,7 @@ textarea::placeholder {
   border-radius: 8px;
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--accent);
-  font: 700 13px var(--font-mono);
+  font: 700 15px var(--font-mono);
 }
 
 .menu-option-icon {
@@ -2872,7 +2872,7 @@ textarea::placeholder {
 }
 
 .menu-option-copy strong {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -2880,7 +2880,7 @@ textarea::placeholder {
 }
 
 .menu-option-copy small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -2962,12 +2962,12 @@ textarea::placeholder {
 }
 
 .esteira-pill-copy strong {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-primary);
 }
 
 .esteira-pill-copy small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2996,7 +2996,7 @@ textarea::placeholder {
   background: var(--bg-elevated);
   color: var(--text-secondary);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -3023,7 +3023,7 @@ textarea::placeholder {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--text-primary);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .esteira-active svg {
@@ -3169,7 +3169,7 @@ textarea::placeholder {
 .resume-success-note {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .resume-selected-file,
@@ -3186,7 +3186,7 @@ textarea::placeholder {
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.035);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .resume-selected-file span {
@@ -3211,7 +3211,7 @@ textarea::placeholder {
   border-radius: var(--radius-md);
   background: var(--emerald-soft);
   color: var(--emerald);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -3232,7 +3232,7 @@ textarea::placeholder {
 .resume-analysis-summary > p {
   margin: 0;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .resume-summary-grid {
@@ -3250,7 +3250,7 @@ textarea::placeholder {
 .resume-summary-block > span,
 .resume-level span {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -3268,7 +3268,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: var(--cyan-soft);
   color: var(--cyan);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .resume-level {
@@ -3279,7 +3279,7 @@ textarea::placeholder {
 
 .resume-level strong {
   color: var(--emerald);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .resume-upload-actions {
@@ -3307,7 +3307,7 @@ textarea::placeholder {
 
 .job-analyzer-intro p {
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -3320,7 +3320,7 @@ textarea::placeholder {
 .job-analysis-section h3,
 .job-analysis-alerts h3 {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -3333,7 +3333,7 @@ textarea::placeholder {
   background: var(--bg-overlay);
   color: var(--text-primary);
   padding: 14px;
-  font: 13px/1.6 var(--font-sans);
+  font: 15px/1.6 var(--font-sans);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -3346,7 +3346,7 @@ textarea::placeholder {
 .job-description-field small {
   justify-self: end;
   color: var(--text-ghost);
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
 }
 
 .job-analyzer-actions {
@@ -3359,7 +3359,7 @@ textarea::placeholder {
   align-items: center;
   gap: 8px;
   color: var(--emerald);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .job-analysis-result {
@@ -3387,7 +3387,7 @@ textarea::placeholder {
 
 .job-analysis-summary span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -3395,7 +3395,7 @@ textarea::placeholder {
 .job-analysis-summary strong {
   overflow-wrap: anywhere;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .job-analysis-grid {
@@ -3420,7 +3420,7 @@ textarea::placeholder {
   gap: 6px;
   padding-left: 17px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3436,7 +3436,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: rgba(124, 58, 237, 0.1);
   color: var(--violet-light);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -3477,13 +3477,13 @@ textarea::placeholder {
 
 .resume-match-callout h3 {
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .resume-match-callout p:not(.eyebrow) {
   max-width: 580px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3523,7 +3523,7 @@ textarea::placeholder {
 .match-score-ring span,
 .match-score-card > div > span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .match-score-card h3 {
@@ -3536,7 +3536,7 @@ textarea::placeholder {
 .match-score-card p {
   margin-top: 4px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .match-breakdown {
@@ -3552,12 +3552,12 @@ textarea::placeholder {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .match-breakdown strong {
   color: var(--text-primary);
-  font: 600 12px var(--font-mono);
+  font: 600 14px var(--font-mono);
 }
 
 .match-evidence-grid {
@@ -3586,7 +3586,7 @@ textarea::placeholder {
 .match-tag-group h4,
 .match-list h4 {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .match-tag-group > div {
@@ -3598,13 +3598,13 @@ textarea::placeholder {
 .match-tag-group span {
   padding: 4px 8px;
   border-radius: var(--radius-full);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .match-tag-group small {
   color: var(--text-ghost);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .match-tag-group.strong span {
@@ -3633,7 +3633,7 @@ textarea::placeholder {
   gap: 6px;
   padding-left: 17px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3651,7 +3651,7 @@ textarea::placeholder {
   align-items: flex-start;
   gap: 7px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -3680,13 +3680,13 @@ textarea::placeholder {
 
 .reconciliation-callout h3 {
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .reconciliation-callout p:not(.eyebrow) {
   max-width: 580px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3711,7 +3711,7 @@ textarea::placeholder {
   padding: 6px 10px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -3749,7 +3749,7 @@ textarea::placeholder {
 .reconciliation-summary span,
 .section-card-body small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .reconciliation-summary strong {
@@ -3783,13 +3783,13 @@ textarea::placeholder {
 
 .resume-tailoring-callout h3 {
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .resume-tailoring-callout p:not(.eyebrow) {
   max-width: 580px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3815,13 +3815,13 @@ textarea::placeholder {
 
 .tailoring-summary span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
 .tailoring-summary strong {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .tailoring-category-grid {
@@ -3857,7 +3857,7 @@ textarea::placeholder {
   align-items: center;
   gap: 6px;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .tailoring-section.critical h4 {
@@ -3871,7 +3871,7 @@ textarea::placeholder {
   border: 0;
   background: transparent;
   color: var(--text-muted);
-  font: 600 10px var(--font-sans);
+  font: 600 12px var(--font-sans);
   cursor: pointer;
 }
 
@@ -3884,7 +3884,7 @@ textarea::placeholder {
   gap: 6px;
   padding-left: 17px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3913,13 +3913,13 @@ textarea::placeholder {
 
 .pdi-callout h3 {
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .pdi-callout p:not(.eyebrow) {
   max-width: 580px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3947,14 +3947,14 @@ textarea::placeholder {
 .pdi-summary span,
 .pdi-main-goal span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
 .pdi-summary strong,
 .pdi-main-goal strong {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .pdi-main-goal {
@@ -4004,7 +4004,7 @@ textarea::placeholder {
 
 .pdi-section-header h4 {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .pdi-section.priority h4 {
@@ -4018,7 +4018,7 @@ textarea::placeholder {
   border: 0;
   background: transparent;
   color: var(--text-muted);
-  font: 600 10px var(--font-sans);
+  font: 600 12px var(--font-sans);
   cursor: pointer;
 }
 
@@ -4031,7 +4031,7 @@ textarea::placeholder {
   gap: 6px;
   padding-left: 17px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -4121,7 +4121,7 @@ textarea::placeholder {
   gap: 16px;
   margin-bottom: 10px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4151,7 +4151,7 @@ textarea::placeholder {
   margin: 8px 0 0;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .quiz-body {
@@ -4196,7 +4196,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: var(--amber-soft);
   color: var(--amber);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4220,7 +4220,7 @@ textarea::placeholder {
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.035);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -4418,7 +4418,7 @@ textarea::placeholder {
   }
 
   .welcome-hero p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .message-row.agent {
@@ -4608,7 +4608,7 @@ textarea::placeholder {
 .pipeline-heading > p:last-child {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* "Career Arcade Pipeline" em ciano neon */
@@ -4626,7 +4626,7 @@ textarea::placeholder {
   border-radius: var(--radius-button);
   background: rgba(34, 211, 238, 0.07);
   color: var(--color-arcade-cyan);
-  font: 600 10px var(--font-mono);
+  font: 600 12px var(--font-mono);
   white-space: nowrap;
 }
 
@@ -4648,7 +4648,7 @@ textarea::placeholder {
   border-radius: var(--radius-md);
   background: rgba(255, 217, 61, 0.055);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -4822,7 +4822,7 @@ textarea::placeholder {
 .pipeline-sync-note {
   margin: 0;
   color: var(--color-arcade-orange);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .pipeline-track {
@@ -4912,7 +4912,7 @@ textarea::placeholder {
 .pipeline-step h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .pipeline-step p,
@@ -4934,7 +4934,7 @@ textarea::placeholder {
   border: 0;
   background: transparent;
   color: var(--step-color);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -5004,13 +5004,13 @@ textarea::placeholder {
 .section-card-header h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .section-card-header p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -5029,7 +5029,7 @@ textarea::placeholder {
   padding: 5px 9px;
   border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -5072,7 +5072,7 @@ textarea::placeholder {
   border-radius: var(--radius-button);
   background: rgba(7, 11, 20, 0.62);
   color: var(--text-secondary);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -5130,12 +5130,12 @@ textarea::placeholder {
 
 .feedback-state strong {
   color: currentColor;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .feedback-state small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .primary-action-button {
@@ -5187,7 +5187,7 @@ textarea::placeholder {
 
 .job-analyzer-intro h3 {
   margin: 0 0 5px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .job-analyzer-intro p {
@@ -5242,7 +5242,7 @@ textarea::placeholder {
   gap: 7px;
   padding-left: 18px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -5297,12 +5297,12 @@ textarea::placeholder {
 
 .future-step-callout strong {
   color: var(--text-primary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .future-step-callout small {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profile-panel {
@@ -5752,7 +5752,7 @@ button.product-nav-item:hover {
   }
 
   .workspace-title .eyebrow {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .workspace-actions {
@@ -5803,7 +5803,7 @@ button.product-nav-item:hover {
 
   .pipeline-progress-label {
     padding: 5px 9px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .pipeline-track {
@@ -5838,7 +5838,7 @@ button.product-nav-item:hover {
   }
 
   .pipeline-step-copy > span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .pipeline-step button {
@@ -6208,12 +6208,12 @@ button {
 
 .generated-result-notice strong {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .generated-result-notice small {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -6226,7 +6226,7 @@ button {
   border-radius: var(--radius-full);
   background: rgba(52, 211, 153, 0.12);
   color: var(--emerald);
-  font: 700 9px var(--font-mono);
+  font: 700 12px var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

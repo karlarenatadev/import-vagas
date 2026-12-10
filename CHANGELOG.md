@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - GitHub Actions CI workflows for Backend (`pytest`), Frontend (`vitest`, `eslint`, `vite build`), Data Guard (`scripts/validate_data_guard.py`), and Docs Check (`.github/workflows/`) triggered on both `main` and `dev`.
   - Architecture Decision Records, scalability checklist (`docs/checklist.md`), and full project audit (`AUDITORIA_IMPORT_VAGAS.md`).
 
+#### Changed
+- **Frontend Readability & Sidebar (`frontend/src/index.css`):**
+  - Widened the desktop left sidebar (`.sidebar` and `.profile-panel`) from `280px` to `320px`.
+  - Scaled up base and small UI typography (`9px–15px` bumped to `12px–16px`) across the navigation menu, squad cards, pipeline cards, quiz, and chat components.
+
 ---
 
 ### Português
@@ -67,3 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Configuração Docker Compose para backend, PostgreSQL 16 (volume `postgres-data` e healthcheck `pg_isready`), frontend (Nginx) e servidor mock (`docker-compose.yml`, `backend/mock_server.py`) pronta para deploy em Docker no Linux Debian 13.
   - Workflows de CI no GitHub Actions para Backend (`pytest`), Frontend (`vitest`, `eslint`, `vite build`), Data Guard (`scripts/validate_data_guard.py`) e Docs Check (`.github/workflows/`) com gatilhos para `main` e `dev`.
   - Registros de Decisão de Arquitetura (ADR), checklist de escalabilidade (`docs/checklist.md`) e auditoria completa do projeto (`AUDITORIA_IMPORT_VAGAS.md`).
+
+#### Alterado
+- **Legibilidade e Menu Lateral do Frontend (`frontend/src/index.css`):**
+  - Ampliada a largura da barra lateral esquerda em desktop (`.sidebar` e `.profile-panel`) de `280px` para `320px`.
+  - Aumentada a escala tipográfica base e dos textos pequenos (`9px–15px` ajustados para `12px–16px`) em todo o menu de navegação, squad, esteira, quiz e chat.
