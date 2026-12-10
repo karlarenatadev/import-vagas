@@ -46,14 +46,18 @@ CREATE INDEX IF NOT EXISTS idx_session_artifacts_session_id
 CREATE TABLE IF NOT EXISTS applications (
     id TEXT NOT NULL,
     session_id TEXT NOT NULL REFERENCES sessions(session_id) ON DELETE CASCADE,
-    title TEXT NOT NULL,
-    company TEXT NOT NULL DEFAULT '',
-    location TEXT NOT NULL DEFAULT '',
-    salary TEXT NOT NULL DEFAULT '',
-    url TEXT NOT NULL DEFAULT '',
-    status TEXT NOT NULL DEFAULT 'saved',
-    notes TEXT NOT NULL DEFAULT '',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    titulo TEXT NOT NULL,
+    empresa TEXT NOT NULL DEFAULT '',
+    localizacao TEXT NOT NULL DEFAULT '',
+    link TEXT NOT NULL DEFAULT '',
+    salario TEXT,
+    habilidades_correspondentes TEXT,
+    habilidades_faltantes TEXT,
+    contagem_correspondencia TEXT,
+    status TEXT NOT NULL DEFAULT 'salva',
+    notas TEXT,
+    data_salva TEXT NOT NULL,
+    data_aplicacao TEXT,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (session_id, id)
 );
@@ -215,3 +219,155 @@ def list_artifacts(session_id: str) -> list[dict[str, Any]]:
                 (session_id,),
             )
             return list(cur.fetchall())
+
+
+def _ensure_session_row(cur: Any, session_id: str) -> None:
+    cur.execute(
+        """
+        INSERT INTO sessions (session_id)
+        VALUES (%s)
+        ON CONFLICT (session_id) DO UPDATE SET updated_at = NOW()
+        """,
+        (session_id,),
+    )
+
+
+def list_applications_db(session_id: str) -> list[dict[str, Any]]:
+    """Lista candidaturas de uma sessão ordenadas por data_salva decrescente."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, data_salva, data_aplicacao, titulo, empresa, localizacao,
+                       link, salario, habilidades_correspondentes, habilidades_faltantes,
+                       contagem_correspondencia, status, notas
+                FROM applications
+                WHERE session_id = %s
+                ORDER BY data_salva DESC
+                """,
+                (session_id,),
+            )
+            return [dict(row) for row in cur.fetchall()]
+
+
+def create_application_db(session_id: str, app_data: dict[str, Any]) -> dict[str, Any]:
+    """Insere uma nova candidatura para a sessão e retorna o registro criado."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            _ensure_session_row(cur, session_id)
+            cur.execute(
+                """
+                INSERT INTO applications (
+                    id, session_id, titulo, empresa, localizacao, link, salario,
+                    habilidades_correspondentes, habilidades_faltantes,
+                    contagem_correspondencia, status, notas, data_salva, data_aplicacao
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                RETURNING id, data_salva, data_aplicacao, titulo, empresa, localizacao,
+                          link, salario, habilidades_correspondentes, habilidades_faltantes,
+                          contagem_correspondencia, status, notas
+                """,
+                (
+                    app_data["id"],
+                    session_id,
+                    app_data["titulo"],
+                    app_data["empresa"],
+                    app_data["localizacao"],
+                    app_data.get("link", ""),
+                    app_data.get("salario"),
+                    app_data.get("habilidades_correspondentes"),
+                    app_data.get("habilidades_faltantes"),
+                    app_data.get("contagem_correspondencia"),
+                    app_data.get("status", "salva"),
+                    app_data.get("notas"),
+                    app_data["data_salva"],
+                    app_data.get("data_aplicacao"),
+                ),
+            )
+            row = cur.fetchone()
+        conn.commit()
+    return dict(row) if row is not None else dict(app_data)
+
+
+def update_application_db(
+    session_id: str,
+    app_id: str,
+    *,
+    status: str | None = None,
+    notas: str | None = None,
+    data_aplicacao: str | None = None,
+    auto_application_date: str | None = None,
+) -> dict[str, Any] | None:
+    """Atualiza campos permitidos de uma candidatura existente."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, data_salva, data_aplicacao, titulo, empresa, localizacao,
+                       link, salario, habilidades_correspondentes, habilidades_faltantes,
+                       contagem_correspondencia, status, notas
+                FROM applications
+                WHERE session_id = %s AND id = %s
+                """,
+                (session_id, app_id),
+            )
+            existing = cur.fetchone()
+            if existing is None:
+                return None
+
+            new_status = status if status is not None else existing["status"]
+            new_notas = notas if notas is not None else existing["notas"]
+            new_data_aplicacao = existing["data_aplicacao"]
+            if status == "aplicada" and not new_data_aplicacao and auto_application_date:
+                new_data_aplicacao = auto_application_date
+            if data_aplicacao is not None:
+                new_data_aplicacao = data_aplicacao
+
+            cur.execute(
+                """
+                UPDATE applications
+                SET status = %s,
+                    notas = %s,
+                    data_aplicacao = %s,
+                    updated_at = NOW()
+                WHERE session_id = %s AND id = %s
+                RETURNING id, data_salva, data_aplicacao, titulo, empresa, localizacao,
+                          link, salario, habilidades_correspondentes, habilidades_faltantes,
+                          contagem_correspondencia, status, notas
+                """,
+                (new_status, new_notas, new_data_aplicacao, session_id, app_id),
+            )
+            updated = cur.fetchone()
+        conn.commit()
+    return dict(updated) if updated is not None else None
+
+
+def delete_application_db(session_id: str, app_id: str) -> bool:
+    """Remove uma candidatura da sessão no PostgreSQL."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM applications WHERE session_id = %s AND id = %s",
+                (session_id, app_id),
+            )
+            deleted = cur.rowcount > 0
+        conn.commit()
+    return deleted
+
+
+def get_application_stats_db(session_id: str) -> dict[str, Any]:
+    """Retorna total e contagem por status das candidaturas da sessão."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT status, COUNT(*) AS total
+                FROM applications
+                WHERE session_id = %s
+                GROUP BY status
+                """,
+                (session_id,),
+            )
+            rows = cur.fetchall()
+    by_status = {str(row["status"] or "salva"): int(row["total"]) for row in rows}
+    return {"total": sum(by_status.values()), "by_status": by_status}

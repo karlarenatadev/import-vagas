@@ -18,6 +18,7 @@ manualmente para ``data/sessions/_default/``). Nenhum arquivo legado é apagado.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import os
 import re
 import time
@@ -27,6 +28,7 @@ from pathlib import Path
 from fastapi import Header
 
 import config
+import db
 from logging_config import get_logger
 
 
@@ -125,9 +127,52 @@ def _atomic_write_text_sync(path: Path, content: str) -> None:
             )
 
 
+def _extract_session_artifact(path: Path) -> tuple[str, str] | None:
+    """Extrai (session_id, artifact_key) quando o caminho pertence a sessions/."""
+    if ".tmp-" in path.name or ".corrupt-" in path.name:
+        return None
+    if path.parent.parent.name != "sessions":
+        return None
+    session_id = sanitize_session_id(path.parent.name)
+    return session_id, path.name
+
+
+def _mirror_to_postgres_sync(path: Path, content: str) -> None:
+    if config.STORAGE_BACKEND != "postgres":
+        return
+    extracted = _extract_session_artifact(path)
+    if extracted is None:
+        return
+    session_id, artifact_key = extracted
+    content_type = "application/json" if artifact_key.endswith(".json") else "text/markdown"
+    sha256 = f"sha256:{hashlib.sha256(content.encode('utf-8')).hexdigest()}"
+    db.upsert_artifact(
+        session_id=session_id,
+        artifact_key=artifact_key,
+        content=content,
+        content_type=content_type,
+        sha256=sha256,
+    )
+
+
+def _read_from_postgres_sync(path: Path) -> str | None:
+    if config.STORAGE_BACKEND != "postgres":
+        return None
+    extracted = _extract_session_artifact(path)
+    if extracted is None:
+        return None
+    session_id, artifact_key = extracted
+    row = db.get_artifact(session_id, artifact_key)
+    if row is None:
+        return None
+    content = row.get("content")
+    return content if isinstance(content, str) else None
+
+
 def write_text_atomic(path: Path, content: str) -> None:
     """Escreve texto com troca atomica. Mantem compatibilidade com codigo sync."""
     _atomic_write_text_sync(path, content)
+    _mirror_to_postgres_sync(path, content)
     logger.debug(
         "Arquivo gravado de forma atomica",
         extra={
@@ -141,6 +186,7 @@ def write_text_atomic(path: Path, content: str) -> None:
 async def write_text_atomic_async(path: Path, content: str) -> None:
     """Escreve texto sem bloquear o event loop e troca o arquivo atomicamente."""
     await asyncio.to_thread(_atomic_write_text_sync, path, content)
+    await asyncio.to_thread(_mirror_to_postgres_sync, path, content)
     logger.debug(
         "Arquivo gravado de forma atomica",
         extra={
@@ -152,10 +198,13 @@ async def write_text_atomic_async(path: Path, content: str) -> None:
 
 
 async def read_text_async(path: Path, default: str = "") -> str:
-    """Le texto fora do event loop; retorna default para arquivo ausente."""
+    """Le texto fora do event loop; consulta PostgreSQL se ausente em disco."""
     try:
         return await asyncio.to_thread(path.read_text, encoding="utf-8")
     except FileNotFoundError:
+        db_content = await asyncio.to_thread(_read_from_postgres_sync, path)
+        if db_content is not None:
+            return db_content
         return default
     except OSError:
         logger.exception(

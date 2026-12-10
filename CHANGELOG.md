@@ -28,9 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Frontend (React 19 + TypeScript + Vite + Tailwind CSS):**
   - Conversational terminal UI (`ChatTerminal`, `ChatInput`, `ChatMessage`) over WebSocket (`useWebSocket`).
   - Interactive panels for `ProfilePanel`, `QuizPanel`, `ResumeUpload`, `JobDescriptionAnalyzer`, `ResumeMatchReport`, `ResumeTailoringSuggestions`, `PdiPlan`, `ScoutReport`, `CuratorReport`, `ApplicationTracker`, and `ApplicationPipeline`.
-- **PostgreSQL Persistence Foundation (Stage 1):**
+- **PostgreSQL Persistence Foundation (Stages 1 & 2):**
   - Added `STORAGE_BACKEND` (`file` | `postgres`) and `DATABASE_URL` configuration in `backend/config.py` and `backend/.env.example`.
-  - Created `backend/db.py` with `psycopg` / `psycopg-pool` connection pooling, idempotent schema initialization (`sessions`, `session_artifacts`, `applications`), healthcheck, and artifact CRUD helpers, plus unit tests in `backend/tests/test_db.py`.
+  - Created `backend/db.py` with `psycopg` / `psycopg-pool` connection pooling, idempotent schema initialization (`sessions`, `session_artifacts`, `applications`), healthcheck, artifact CRUD helpers, and relational `applications` CRUD/stats helpers, plus unit tests in `backend/tests/test_db.py`.
+  - Added PostgreSQL write-through mirroring and read fallback in `backend/session.py` and `backend/artifacts.py`, and wired PostgreSQL CRUD in `backend/routers/applications.py` when `STORAGE_BACKEND=postgres`.
   - Wired PostgreSQL pool lifecycle and `/health` database status in `backend/main.py`.
 - **Infrastructure, Testing & Documentation:**
   - Docker Compose setup for backend, PostgreSQL 16 (`postgres-data` volume and `pg_isready` healthcheck), frontend (Nginx), and mock server (`docker-compose.yml`, `backend/mock_server.py`) ready for Debian 13 Linux Docker deployment.
@@ -57,9 +58,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Frontend (React 19 + TypeScript + Vite + Tailwind CSS):**
   - Interface conversacional em estilo terminal (`ChatTerminal`, `ChatInput`, `ChatMessage`) via WebSocket (`useWebSocket`).
   - Painéis interativos para `ProfilePanel`, `QuizPanel`, `ResumeUpload`, `JobDescriptionAnalyzer`, `ResumeMatchReport`, `ResumeTailoringSuggestions`, `PdiPlan`, `ScoutReport`, `CuratorReport`, `ApplicationTracker` e `ApplicationPipeline`.
-- **Fundação de Persistência PostgreSQL (Etapa 1):**
+- **Fundação de Persistência PostgreSQL (Etapas 1 e 2):**
   - Adicionadas as configurações `STORAGE_BACKEND` (`file` | `postgres`) e `DATABASE_URL` em `backend/config.py` e `backend/.env.example`.
-  - Criado `backend/db.py` com pool de conexões `psycopg` / `psycopg-pool`, criação idempotente de schema (`sessions`, `session_artifacts`, `applications`), healthcheck e operações CRUD de artefatos, além de testes unitários em `backend/tests/test_db.py`.
+  - Criado `backend/db.py` com pool de conexões `psycopg` / `psycopg-pool`, criação idempotente de schema (`sessions`, `session_artifacts`, `applications`), healthcheck, helpers CRUD de artefatos e CRUD/estatísticas relacionais de `applications`, além de testes unitários em `backend/tests/test_db.py`.
+  - Adicionados espelhamento write-through e fallback de leitura em `backend/session.py` e `backend/artifacts.py`, além de CRUD direto no PostgreSQL em `backend/routers/applications.py` quando `STORAGE_BACKEND=postgres`.
   - Integrado o ciclo de vida do pool PostgreSQL e o status do banco em `/health` no `backend/main.py`.
 - **Infraestrutura, Testes & Documentação:**
   - Configuração Docker Compose para backend, PostgreSQL 16 (volume `postgres-data` e healthcheck `pg_isready`), frontend (Nginx) e servidor mock (`docker-compose.yml`, `backend/mock_server.py`) pronta para deploy em Docker no Linux Debian 13.

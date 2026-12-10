@@ -13,6 +13,8 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import AnyHttpUrl, BaseModel, Field, TypeAdapter, ValidationError, field_validator
 
+import config
+import db
 from logging_config import get_logger
 from session import (
     SessionPaths,
@@ -210,6 +212,8 @@ async def list_applications(
     paths: SessionPaths = Depends(get_session_paths),
 ) -> list[dict[str, Any]]:
     """Lista todas as candidaturas, ordenadas por data recente."""
+    if config.STORAGE_BACKEND == "postgres":
+        return await asyncio.to_thread(db.list_applications_db, paths.session_id)
     apps = await _load(paths.APPLICATIONS_FILE, paths.session_id)
     apps.sort(key=lambda item: str(item.get("data_salva", "")), reverse=True)
     return apps
@@ -221,13 +225,15 @@ async def create_application(
     paths: SessionPaths = Depends(get_session_paths),
 ) -> dict[str, Any]:
     """Salva uma nova candidatura."""
+    new_app = {
+        "id": str(uuid.uuid4()),
+        "data_salva": datetime.now().isoformat(),
+        **body.model_dump(mode="json"),
+    }
+    if config.STORAGE_BACKEND == "postgres":
+        return await asyncio.to_thread(db.create_application_db, paths.session_id, new_app)
     async with get_session_lock(paths.session_id):
         apps = await _load(paths.APPLICATIONS_FILE, paths.session_id)
-        new_app = {
-            "id": str(uuid.uuid4()),
-            "data_salva": datetime.now().isoformat(),
-            **body.model_dump(mode="json"),
-        }
         apps.append(new_app)
         await _save(apps, paths.APPLICATIONS_FILE, paths.session_id)
     return new_app
@@ -240,6 +246,19 @@ async def update_application(
     paths: SessionPaths = Depends(get_session_paths),
 ) -> dict[str, Any]:
     """Atualiza status, notas ou data de aplicacao."""
+    if config.STORAGE_BACKEND == "postgres":
+        updated = await asyncio.to_thread(
+            db.update_application_db,
+            paths.session_id,
+            app_id,
+            status=body.status.value if body.status is not None else None,
+            notas=body.notas,
+            data_aplicacao=body.data_aplicacao,
+            auto_application_date=datetime.now().isoformat(),
+        )
+        if updated is None:
+            raise HTTPException(status_code=404, detail="Candidatura nao encontrada")
+        return updated
     async with get_session_lock(paths.session_id):
         apps = await _load(paths.APPLICATIONS_FILE, paths.session_id)
         for app in apps:
@@ -264,6 +283,11 @@ async def delete_application(
     paths: SessionPaths = Depends(get_session_paths),
 ) -> dict[str, bool]:
     """Remove uma candidatura."""
+    if config.STORAGE_BACKEND == "postgres":
+        deleted = await asyncio.to_thread(db.delete_application_db, paths.session_id, app_id)
+        if not deleted:
+            raise HTTPException(status_code=404, detail="Candidatura nao encontrada")
+        return {"ok": True}
     async with get_session_lock(paths.session_id):
         apps = await _load(paths.APPLICATIONS_FILE, paths.session_id)
         filtered = [app for app in apps if app.get("id") != app_id]
@@ -278,6 +302,8 @@ async def get_stats(
     paths: SessionPaths = Depends(get_session_paths),
 ) -> dict[str, Any]:
     """Retorna contagens por status para o dashboard."""
+    if config.STORAGE_BACKEND == "postgres":
+        return await asyncio.to_thread(db.get_application_stats_db, paths.session_id)
     apps = await _load(paths.APPLICATIONS_FILE, paths.session_id)
     stats: dict[str, int] = {}
     for app in apps:

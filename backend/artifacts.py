@@ -10,8 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
+import config
+import db
 from artifact_lineage import get_all_dependents
-from session import write_text_atomic
+from session import sanitize_session_id, write_text_atomic
 
 
 MANIFEST_FILENAME = "artifact-manifest.json"
@@ -68,6 +70,16 @@ def load_manifest(session_dir: Path) -> ArtifactManifest:
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
+        if config.STORAGE_BACKEND == "postgres":
+            row = db.get_artifact(sanitize_session_id(Path(session_dir).name), MANIFEST_FILENAME)
+            if row and isinstance(row.get("content"), str):
+                try:
+                    payload = json.loads(row["content"])
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    raise ArtifactManifestError(
+                        "Manifesto de artefatos corrompido ou ilegível."
+                    ) from exc
+                return _parse_manifest(payload)
         return ArtifactManifest(legacy=True)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ArtifactManifestError("Manifesto de artefatos corrompido ou ilegível.") from exc
