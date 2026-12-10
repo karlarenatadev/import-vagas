@@ -52,30 +52,30 @@ O projeto não deve escalar com sessão baseada apenas em header ou query string
 
 ## Checklist
 
-* [ ] Definir modos de execução:
+* [X] Definir modos de execução:
 
-  * [ ] `APP_MODE=local`;
-  * [ ] `APP_MODE=public`.
-* [ ] Em modo local, permitir sessão anônima apenas explicitamente.
-* [ ] Em modo público, bloquear uso sem autenticação.
-* [ ] Escolher provedor de identidade:
+  * [X] `APP_MODE=local`;
+  * [X] `APP_MODE=public`.
+* [X] Em modo local, permitir sessão anônima apenas explicitamente.
+* [X] Em modo público, bloquear uso sem autenticação.
+* [X] Escolher provedor de identidade:
 
   * [ ] Auth gerenciado;
-  * [ ] JWT próprio;
+  * [X] JWT próprio;
   * [ ] OAuth;
   * [ ] outro.
-* [ ] Criar `UserContext` no backend.
-* [ ] Aplicar autorização em todas as rotas REST.
-* [ ] Aplicar autorização no WebSocket.
-* [ ] Remover confiança em `X-Session-Id` como identidade pública.
-* [ ] Impedir que o frontend escolha diretamente o dono dos dados.
-* [ ] Validar `Origin` no WebSocket.
-* [ ] Criar testes negativos:
+* [X] Criar `UserContext` no backend.
+* [X] Aplicar autorização em todas as rotas REST.
+* [X] Aplicar autorização no WebSocket.
+* [X] Remover confiança em `X-Session-Id` como identidade pública.
+* [X] Impedir que o frontend escolha diretamente o dono dos dados.
+* [X] Validar `Origin` no WebSocket.
+* [X] Criar testes negativos:
 
-  * [ ] usuário A não acessa dados de B;
-  * [ ] usuário A não altera dados de B;
-  * [ ] troca manual de header/query não troca identidade efetiva;
-  * [ ] sessão default é proibida em modo público.
+  * [X] usuário A não acessa dados de B;
+  * [X] usuário A não altera dados de B;
+  * [X] troca manual de header/query não troca identidade efetiva;
+  * [X] sessão default é proibida em modo público.
 
 ## Critério de pronto
 

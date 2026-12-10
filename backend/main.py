@@ -11,11 +11,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+import auth
 import config
 import db
 from logging_config import configure_logging, get_logger
 from routers import (
     applications,
+    auth as auth_router,
     chat,
     data_files,
     job_description,
@@ -63,19 +65,30 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-    ],
+    allow_origins=config.ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def rate_limit_middleware(request: Request, call_next):
+    """Aplica rate limiting por cliente/sessão nas rotas /api/* quando habilitado."""
+    if config.RATE_LIMIT_ENABLED and request.url.path.startswith("/api/"):
+        client_host = request.client.host if request.client else "unknown"
+        key = request.headers.get("authorization") or request.headers.get("x-session-id") or client_host
+        allowed, retry_after = auth.check_rate_limit(key)
+        if not allowed:
+            return JSONResponse(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                content={"detail": "Limite de requisicoes excedido. Tente novamente em instantes."},
+                headers={"Retry-After": str(retry_after)},
+            )
+    return await call_next(request)
+
+
+app.include_router(auth_router.router, prefix="/api/auth", tags=["auth"])
 app.include_router(chat.router, prefix="/ws", tags=["websocket"])
 app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
 app.include_router(data_files.router, prefix="/api/data", tags=["data"])
@@ -160,6 +173,7 @@ async def health():
     payload: dict[str, Any] = {
         "status": "online",
         "agent": "Maestro",
+        "app_mode": config.APP_MODE,
         "storage_backend": config.STORAGE_BACKEND,
     }
     if config.STORAGE_BACKEND == "postgres":

@@ -10,6 +10,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 
+import auth
 import config
 from agents.base import LLMProviderError
 from agents.maestro import MaestroAgent
@@ -398,9 +399,17 @@ async def _send_stream_token(
 @router.websocket("/chat")
 async def websocket_chat(websocket: WebSocket) -> None:
     """Endpoint WebSocket principal."""
+    user = auth.resolve_user_from_websocket(websocket)
+    if user is None:
+        await websocket.close(code=1008)
+        return
+
     await websocket.accept()
 
-    paths = SessionPaths(websocket.query_params.get("session_id"))
+    if user.is_authenticated or config.APP_MODE == "public":
+        paths = SessionPaths(f"user-{user.user_id}")
+    else:
+        paths = SessionPaths(websocket.query_params.get("session_id"))
     session_id = paths.session_id
     logger.info(
         "WebSocket aceito",

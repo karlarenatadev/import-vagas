@@ -23,6 +23,13 @@ logger = get_logger(__name__)
 _pool: ConnectionPool | None = None
 
 SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS sessions (
     session_id TEXT PRIMARY KEY,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -371,3 +378,32 @@ def get_application_stats_db(session_id: str) -> dict[str, Any]:
             rows = cur.fetchall()
     by_status = {str(row["status"] or "salva"): int(row["total"]) for row in rows}
     return {"total": sum(by_status.values()), "by_status": by_status}
+
+
+def create_user_db(user_id: str, email: str, password_hash: str) -> dict[str, Any]:
+    """Cria um usuário na tabela users e retorna seus metadados."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO users (id, email, password_hash)
+                VALUES (%s, %s, %s)
+                RETURNING id, email, created_at
+                """,
+                (user_id, email.lower().strip(), password_hash),
+            )
+            row = cur.fetchone()
+        conn.commit()
+    return dict(row) if row is not None else {"id": user_id, "email": email.lower().strip()}
+
+
+def get_user_by_email_db(email: str) -> dict[str, Any] | None:
+    """Busca usuário por e-mail normalizado."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT id, email, password_hash, created_at FROM users WHERE email = %s",
+                (email.lower().strip(),),
+            )
+            row = cur.fetchone()
+    return dict(row) if row is not None else None

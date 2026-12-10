@@ -5,7 +5,7 @@ Usado pelo frontend para exibir o painel de stats do personagem.
 
 from fastapi import APIRouter, Depends, Response
 
-from session import SessionPaths, get_session_paths
+from session import SessionPaths, get_session_paths, read_text_async
 
 router = APIRouter()
 
@@ -24,10 +24,8 @@ def _parse_md_to_dict(content: str) -> dict[str, str]:
 async def get_profile(response: Response, paths: SessionPaths = Depends(get_session_paths)):
     """Retorna o perfil do usuário como JSON."""
     response.headers["Cache-Control"] = "no-store"
-    content = ""
-    try:
-        content = paths.PROFILE_FILE.read_text(encoding="utf-8")
-    except FileNotFoundError:
+    content = await read_text_async(paths.PROFILE_FILE, "")
+    if not content:
         return {"exists": False, "data": {}}
 
     data = _parse_md_to_dict(content)
@@ -37,12 +35,11 @@ async def get_profile(response: Response, paths: SessionPaths = Depends(get_sess
 @router.get("/quiz-status")
 async def get_quiz_status(paths: SessionPaths = Depends(get_session_paths)):
     """Retorna se o quiz foi completado."""
-    try:
-        content = paths.QUIZ_FILE.read_text(encoding="utf-8")
-        data = _parse_md_to_dict(content)
-        return {
-            "exists": True,
-            "completed": data.get("Concluído", "false").lower() == "true",
-        }
-    except FileNotFoundError:
+    content = await read_text_async(paths.QUIZ_FILE, "")
+    if not content:
         return {"exists": False, "completed": False}
+    data = _parse_md_to_dict(content)
+    return {
+        "exists": True,
+        "completed": data.get("Concluído", "false").lower() == "true",
+    }

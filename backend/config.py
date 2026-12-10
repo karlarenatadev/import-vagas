@@ -52,6 +52,36 @@ MAX_RESUME_UPLOAD_SIZE = 5 * 1024 * 1024
 # WebSocket
 WS_MAX_MESSAGE_CHARS = int(os.getenv("WS_MAX_MESSAGE_CHARS", "4000"))
 
+# Modo de execução e Segurança (local | public)
+APP_MODE = os.getenv("APP_MODE", "local").strip().lower() or "local"
+if APP_MODE not in {"local", "public"}:
+    APP_MODE = "local"
+AUTH_SECRET = os.getenv("AUTH_SECRET", "dev-insecure-secret-change-in-production")
+AUTH_TOKEN_TTL_SECONDS = int(os.getenv("AUTH_TOKEN_TTL_SECONDS", "86400"))
+
+_DEFAULT_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+]
+_extra_origins = [
+    o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()
+]
+ALLOWED_ORIGINS = list(dict.fromkeys([*_DEFAULT_ALLOWED_ORIGINS, *_extra_origins]))
+
+# Rate limiting (ativo por padrão em APP_MODE=public ou se RATE_LIMIT_ENABLED=true)
+RATE_LIMIT_ENABLED = os.getenv(
+    "RATE_LIMIT_ENABLED",
+    "true" if APP_MODE == "public" else "false",
+).lower() in {"1", "true", "yes", "on"}
+RATE_LIMIT_REQUESTS = int(os.getenv("RATE_LIMIT_REQUESTS", "120"))
+RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "60"))
+
 # Persistência / PostgreSQL
 STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "file").strip().lower() or "file"
 if STORAGE_BACKEND not in {"file", "postgres"}:

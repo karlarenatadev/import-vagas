@@ -28,6 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Frontend (React 19 + TypeScript + Vite + Tailwind CSS):**
   - Conversational terminal UI (`ChatTerminal`, `ChatInput`, `ChatMessage`) over WebSocket (`useWebSocket`).
   - Interactive panels for `ProfilePanel`, `QuizPanel`, `ResumeUpload`, `JobDescriptionAnalyzer`, `ResumeMatchReport`, `ResumeTailoringSuggestions`, `PdiPlan`, `ScoutReport`, `CuratorReport`, `ApplicationTracker`, and `ApplicationPipeline`.
+- **Authentication, `APP_MODE` & Rate Limiting (Phase 1):**
+  - Added `APP_MODE` (`local` | `public`), `AUTH_SECRET`, `AUTH_TOKEN_TTL_SECONDS`, `ALLOWED_ORIGINS`, and `RATE_LIMIT_*` settings in `backend/config.py` and `backend/.env.example`.
+  - Created `backend/auth.py` with `UserContext`, `scrypt` password hashing, HMAC-SHA256 JWT Bearer tokens, WebSocket `Origin` + token validation, and sliding-window rate limiting.
+  - Added `users` table in `backend/db.py` and `/api/auth` endpoints (`POST /register`, `POST /login`, `GET /me`) in `backend/routers/auth.py`.
+  - Enforced `UserContext` session isolation (`user-{user_id}`) in `backend/session.py` and `backend/routers/chat.py`, plus HTTP `429` rate limiting middleware in `backend/main.py`.
+  - Added security and negative isolation tests in `backend/tests/test_auth.py`.
 - **PostgreSQL Persistence Foundation (Stages 1 & 2):**
   - Added `STORAGE_BACKEND` (`file` | `postgres`) and `DATABASE_URL` configuration in `backend/config.py` and `backend/.env.example`.
   - Created `backend/db.py` with `psycopg` / `psycopg-pool` connection pooling, idempotent schema initialization (`sessions`, `session_artifacts`, `applications`), healthcheck, artifact CRUD helpers, and relational `applications` CRUD/stats helpers, plus unit tests in `backend/tests/test_db.py`.
@@ -63,6 +69,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Frontend (React 19 + TypeScript + Vite + Tailwind CSS):**
   - Interface conversacional em estilo terminal (`ChatTerminal`, `ChatInput`, `ChatMessage`) via WebSocket (`useWebSocket`).
   - Painéis interativos para `ProfilePanel`, `QuizPanel`, `ResumeUpload`, `JobDescriptionAnalyzer`, `ResumeMatchReport`, `ResumeTailoringSuggestions`, `PdiPlan`, `ScoutReport`, `CuratorReport`, `ApplicationTracker` e `ApplicationPipeline`.
+- **Autenticação, `APP_MODE` & Rate Limiting (Fase 1):**
+  - Adicionadas configurações `APP_MODE` (`local` | `public`), `AUTH_SECRET`, `AUTH_TOKEN_TTL_SECONDS`, `ALLOWED_ORIGINS` e `RATE_LIMIT_*` em `backend/config.py` e `backend/.env.example`.
+  - Criado `backend/auth.py` com `UserContext`, hash de senha `scrypt`, tokens JWT HS256, validação de `Origin` + token no WebSocket e rate limiting em janela deslizante.
+  - Adicionada tabela `users` em `backend/db.py` e rotas `/api/auth` (`POST /register`, `POST /login`, `GET /me`) em `backend/routers/auth.py`.
+  - Aplicado isolamento estrito de sessão por `UserContext` (`user-{user_id}`) em `backend/session.py` e `backend/routers/chat.py`, além de middleware HTTP `429` em `backend/main.py`.
+  - Adicionados testes de segurança e isolamento negativo em `backend/tests/test_auth.py`.
 - **Fundação de Persistência PostgreSQL (Etapas 1 e 2):**
   - Adicionadas as configurações `STORAGE_BACKEND` (`file` | `postgres`) e `DATABASE_URL` em `backend/config.py` e `backend/.env.example`.
   - Criado `backend/db.py` com pool de conexões `psycopg` / `psycopg-pool`, criação idempotente de schema (`sessions`, `session_artifacts`, `applications`), healthcheck, helpers CRUD de artefatos e CRUD/estatísticas relacionais de `applications`, além de testes unitários em `backend/tests/test_db.py`.

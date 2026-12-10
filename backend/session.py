@@ -25,8 +25,9 @@ import time
 import uuid
 from pathlib import Path
 
-from fastapi import Header
+from fastapi import Header, Request
 
+import auth
 import config
 import db
 from logging_config import get_logger
@@ -198,13 +199,35 @@ async def write_text_atomic_async(path: Path, content: str) -> None:
 
 
 async def read_text_async(path: Path, default: str = "") -> str:
-    """Le texto fora do event loop; consulta PostgreSQL se ausente em disco."""
-    try:
-        return await asyncio.to_thread(path.read_text, encoding="utf-8")
-    except FileNotFoundError:
+    """Le texto fora do event loop; prioriza PostgreSQL em modo postgres."""
+    if config.STORAGE_BACKEND == "postgres":
         db_content = await asyncio.to_thread(_read_from_postgres_sync, path)
         if db_content is not None:
             return db_content
+    try:
+        return await asyncio.to_thread(path.read_text, encoding="utf-8")
+    except FileNotFoundError:
+        return default
+    except OSError:
+        logger.exception(
+            "Falha na leitura de arquivo",
+            extra={
+                "event": "file_read_error",
+                "path": str(path),
+            },
+        )
+        raise
+
+
+def read_text_sync(path: Path, default: str = "") -> str:
+    """Le texto de forma sincrona; prioriza PostgreSQL em modo postgres."""
+    if config.STORAGE_BACKEND == "postgres":
+        db_content = _read_from_postgres_sync(path)
+        if db_content is not None:
+            return db_content
+    try:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return default
     except OSError:
         logger.exception(
@@ -285,10 +308,18 @@ class SessionPaths:
         return f"SessionPaths(session_id={self.session_id!r}, dir={self.dir})"
 
 
-def get_session_paths(x_session_id: str | None = Header(default=None)) -> SessionPaths:
-    """Dependency FastAPI: monta o SessionPaths a partir do header X-Session-Id.
+def get_session_paths(
+    request: Request,
+    x_session_id: str | None = Header(default=None),
+) -> SessionPaths:
+    """Dependency FastAPI: resolve SessionPaths respeitando APP_MODE e UserContext.
 
-    Use com `Depends(get_session_paths)` nas rotas. Sem o header, cai na sessão
-    default isolada em `data/sessions/_default/` (a raiz de `data/` não é usada).
+    - Em ``APP_MODE=local`` sem token: usa ``X-Session-Id`` (ou ``_default``).
+    - Em ``APP_MODE=public`` (ou usuário autenticado): exige identidade válida e
+      isola a sessão estritamente sob ``user-{user_id}``, ignorando tentativas
+      de troca de dono via header.
     """
+    user = auth.resolve_user_from_request(request)
+    if user.is_authenticated or config.APP_MODE == "public":
+        return SessionPaths(f"user-{user.user_id}")
     return SessionPaths(x_session_id)
