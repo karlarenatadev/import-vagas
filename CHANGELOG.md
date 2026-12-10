@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+Todas as mudanças relevantes deste projeto serão documentadas aqui.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [1.0.0] - Unreleased
+
+### English
+
+#### Added
+- **Multi-Agent Architecture (FastAPI + WebSockets):**
+  - `Maestro` (`backend/agents/maestro.py`): Main conversational orchestrator managing the 7-question profile quiz, A–I option menu, and agent dispatch.
+  - `Scout` (`backend/agents/scout.py`): Job search and matching agent powered by the Firecrawl SDK (`backend/firecrawl_client.py`) with `tbs` recency filtering, LLM fallback when Firecrawl fails or runs out of credits, and deterministic mock fallback.
+  - `Curator` (`backend/agents/curator.py`): Learning path agent recommending free resources, official documentation, videos, and accessible courses for missing skills.
+  - `Coach` (`backend/agents/coach.py`): Mock interview simulator (5 technical and behavioral questions) with real-time feedback, scoring, and calibration against analyzed job descriptions and match gaps.
+- **Full Application Pipeline & REST API (`backend/routers/`):**
+  - Profile and quiz management (`/api/profile`).
+  - Resume upload and parsing for PDF, DOCX, and TXT with automatic quiz pre-filling and profile update confirmation (`/api/resume`).
+  - Job description analysis (`/api/job-description`), resume-to-job matching (`/api/resume-match`), safe resume tailoring suggestions (`/api/resume-tailoring`), Individual Development Plan (PDI 7/30/60 days) (`/api/pdi`), profile-resume-job reconciliation (`/api/reconciliation`), and application tracker CRUD (`/api/applications`).
+- **Session Persistence & Artifact Lineage:**
+  - Per-session Markdown/JSON storage in `data/` with file locks and atomic writes (`backend/session.py`).
+  - Central artifact dependency graph and manifest/hash staleness tracking (`backend/artifact_lineage.py`, `backend/artifacts.py`, `docs/adr/0001-artifact-lineage.md`), returning HTTP 409 or controlled messages for stale/corrupted artifacts while preserving physical files.
+- **Frontend (React 19 + TypeScript + Vite + Tailwind CSS):**
+  - Conversational terminal UI (`ChatTerminal`, `ChatInput`, `ChatMessage`) over WebSocket (`useWebSocket`).
+  - Interactive panels for `ProfilePanel`, `QuizPanel`, `ResumeUpload`, `JobDescriptionAnalyzer`, `ResumeMatchReport`, `ResumeTailoringSuggestions`, `PdiPlan`, `ScoutReport`, `CuratorReport`, `ApplicationTracker`, and `ApplicationPipeline`.
+- **Infrastructure, Testing & Documentation:**
+  - Docker Compose setup for backend, frontend (Nginx), and mock server (`docker-compose.yml`, `backend/mock_server.py`).
+  - GitHub Actions CI workflows for Backend (`pytest`), Frontend (`vitest`, `eslint`, `vite build`), Data Guard (`scripts/validate_data_guard.py`), and Docs Check (`.github/workflows/`).
+  - Architecture Decision Records, scalability checklist (`docs/checklist.md`), and full project audit (`AUDITORIA_IMPORT_VAGAS.md`).
+
+---
+
+### Português
+
+#### Adicionado
+- **Arquitetura Multi-Agente (FastAPI + WebSockets):**
+  - `Maestro` (`backend/agents/maestro.py`): Orquestrador conversacional principal responsável pelo quiz de perfil de 7 perguntas, menu de opções (A–I) e despacho para os agentes.
+  - `Scout` (`backend/agents/scout.py`): Agente de busca e matching de vagas integrado ao Firecrawl SDK (`backend/firecrawl_client.py`) com filtro de recência (`tbs`), fallback para LLM quando o Firecrawl falha ou fica sem créditos e simulação determinística como último recurso.
+  - `Curator` (`backend/agents/curator.py`): Agente de trilha de aprendizado que prioriza materiais gratuitos, documentação oficial, vídeos e cursos acessíveis para habilidades faltantes.
+  - `Coach` (`backend/agents/coach.py`): Simulador de entrevistas (5 perguntas técnicas e comportamentais) com feedback em tempo real, pontuação final e calibração pela vaga analisada e lacunas do match.
+- **Esteira Completa de Candidatura & API REST (`backend/routers/`):**
+  - Gerenciamento de perfil e quiz (`/api/profile`).
+  - Upload e análise de currículos em PDF, DOCX e TXT com pré-preenchimento automático do quiz e confirmação de atualização de perfil (`/api/resume`).
+  - Análise de descrição de vaga (`/api/job-description`), match currículo × vaga (`/api/resume-match`), sugestões seguras de ajuste de currículo (`/api/resume-tailoring`), Plano de Desenvolvimento Individual — PDI de 7/30/60 dias (`/api/pdi`), reconciliação perfil × currículo × vaga (`/api/reconciliation`) e CRUD do tracker de candidaturas (`/api/applications`).
+- **Persistência por Sessão & Linhagem de Artefatos:**
+  - Armazenamento por sessão em arquivos Markdown/JSON dentro de `data/` com locks e escrita atômica (`backend/session.py`).
+  - Grafo central de dependências e manifesto com hashes para rastreamento de atualidade (`backend/artifact_lineage.py`, `backend/artifacts.py`, `docs/adr/0001-artifact-lineage.md`), retornando HTTP 409 ou mensagens controladas para artefatos obsoletos/corrompidos preservando os arquivos físicos.
+- **Frontend (React 19 + TypeScript + Vite + Tailwind CSS):**
+  - Interface conversacional em estilo terminal (`ChatTerminal`, `ChatInput`, `ChatMessage`) via WebSocket (`useWebSocket`).
+  - Painéis interativos para `ProfilePanel`, `QuizPanel`, `ResumeUpload`, `JobDescriptionAnalyzer`, `ResumeMatchReport`, `ResumeTailoringSuggestions`, `PdiPlan`, `ScoutReport`, `CuratorReport`, `ApplicationTracker` e `ApplicationPipeline`.
+- **Infraestrutura, Testes & Documentação:**
+  - Configuração Docker Compose para backend, frontend (Nginx) e servidor mock (`docker-compose.yml`, `backend/mock_server.py`).
+  - Workflows de CI no GitHub Actions para Backend (`pytest`), Frontend (`vitest`, `eslint`, `vite build`), Data Guard (`scripts/validate_data_guard.py`) e Docs Check (`.github/workflows/`).
+  - Registros de Decisão de Arquitetura (ADR), checklist de escalabilidade (`docs/checklist.md`) e auditoria completa do projeto (`AUDITORIA_IMPORT_VAGAS.md`).
