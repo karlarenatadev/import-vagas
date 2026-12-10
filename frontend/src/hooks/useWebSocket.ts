@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { getAuthToken } from '../lib/auth'
 import { getSessionId } from '../lib/session'
 import type {
   AgentName,
@@ -42,7 +43,9 @@ function getWebSocketUrl(replay: boolean): string {
   // prompt atual da sessão restaurada. Em reconexões transitórias o param fica
   // de fora, então a reconexão não é exposta nem o prompt é duplicado.
   const replayParam = replay ? '&replay=1' : ''
-  return `${protocol}//${window.location.host}/ws/chat?session_id=${sessionId}${replayParam}`
+  const token = getAuthToken()
+  const tokenParam = token ? `&token=${encodeURIComponent(token)}` : ''
+  return `${protocol}//${window.location.host}/ws/chat?session_id=${sessionId}${replayParam}${tokenParam}`
 }
 
 function agentFromSession(session: SessionState): AgentName {

@@ -12,11 +12,18 @@ import {
 
 import { AgentBadge } from './components/AgentBadge'
 import { ApplicationPipeline } from './components/ApplicationPipeline'
+import { AuthScreen } from './components/AuthScreen'
 import { ChatInput } from './components/ChatInput'
 import { ProfilePanel } from './components/ProfilePanel'
 import { ResumeUpload } from './components/ResumeUpload'
 import { StatusBar } from './components/StatusBar'
 import { useWebSocket } from './hooks/useWebSocket'
+import {
+  clearAuthToken,
+  fetchCurrentUser,
+  UNAUTHORIZED_EVENT,
+  type AuthUser,
+} from './lib/auth'
 import type { DateFilter, SessionMode } from './types'
 
 const QuizPanel = lazy(() => import('./components/QuizPanel'))
@@ -50,6 +57,78 @@ function extractCurrentQuestion(content: string): string {
 }
 
 export default function App() {
+  const [authReady, setAuthReady] = useState(false)
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null)
+
+  useEffect(() => {
+    let active = true
+
+    fetchCurrentUser()
+      .then(user => {
+        if (!active) return
+        if (!user) {
+          clearAuthToken()
+        }
+        setAuthUser(user)
+      })
+      .catch(() => {
+        if (!active) return
+        clearAuthToken()
+        setAuthUser(null)
+      })
+      .finally(() => {
+        if (active) setAuthReady(true)
+      })
+
+    const handleUnauthorized = () => {
+      clearAuthToken()
+      setAuthUser(null)
+    }
+
+    window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized)
+    return () => {
+      active = false
+      window.removeEventListener(UNAUTHORIZED_EVENT, handleUnauthorized)
+    }
+  }, [])
+
+  const handleLogout = () => {
+    clearAuthToken()
+    setAuthUser(null)
+  }
+
+  if (!authReady) {
+    return (
+      <div className="app-shell arcade-shell noise auth-shell">
+        <div className="arcade-background" aria-hidden="true">
+          <span className="maze-grid" />
+          <span className="pellet-field" />
+        </div>
+        <main className="auth-stage">
+          <div className="auth-loading">Verificando sessão...</div>
+        </main>
+      </div>
+    )
+  }
+
+  if (!authUser || (authUser.app_mode === 'public' && !authUser.is_authenticated)) {
+    return <AuthScreen onAuthenticated={user => setAuthUser(user)} />
+  }
+
+  return (
+    <Workspace
+      userEmail={authUser.is_authenticated ? authUser.email : undefined}
+      onLogout={authUser.is_authenticated ? handleLogout : undefined}
+    />
+  )
+}
+
+interface WorkspaceProps {
+  userEmail?: string
+  onLogout?: () => void
+}
+
+function Workspace({ userEmail, onLogout }: WorkspaceProps) {
   const {
     activeAgent,
     connectionStatus,
@@ -233,6 +312,8 @@ export default function App() {
         isStreaming={isStreaming}
         mode={session.mode}
         onGoHome={handleGoHome}
+        userEmail={userEmail}
+        onLogout={onLogout}
       />
 
       <div className="main-layout">

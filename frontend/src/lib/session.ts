@@ -6,6 +6,8 @@
  * header X-Session-Id e na conexão WebSocket pela query string.
  */
 
+import { clearAuthToken, getAuthToken, UNAUTHORIZED_EVENT } from './auth'
+
 const STORAGE_KEY = 'import-vagas:session-id'
 
 /** Retorna o ID da sessão, criando e persistindo um novo na primeira vez. */
@@ -40,7 +42,22 @@ export function installSessionFetch(): void {
     if (url.includes('/api/')) {
       const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
       headers.set('X-Session-Id', getSessionId())
-      return original(input, { ...init, headers })
+      const token = getAuthToken()
+      if (token && !headers.has('Authorization')) {
+        headers.set('Authorization', `Bearer ${token}`)
+      }
+      return original(input, { ...init, headers }).then(response => {
+        if (
+          response.status === 401
+          && !url.includes('/api/auth/login')
+          && !url.includes('/api/auth/register')
+          && !url.includes('/api/auth/me')
+        ) {
+          clearAuthToken()
+          window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT))
+        }
+        return response
+      })
     }
 
     return original(input, init)

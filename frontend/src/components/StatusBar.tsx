@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Activity, BriefcaseBusiness, CheckCircle2, CloudOff, Loader2, Radio } from 'lucide-react'
+import { Activity, BriefcaseBusiness, CheckCircle2, CloudOff, Loader2, LogOut, Radio } from 'lucide-react'
 import type { ConnectionStatus, SessionMode } from '../types'
 
 interface Props {
@@ -8,6 +8,8 @@ interface Props {
   isStreaming: boolean
   mode: SessionMode
   onGoHome: () => void
+  userEmail?: string
+  onLogout?: () => void
 }
 
 const CONNECTION_LABEL: Record<ConnectionStatus, string> = {
@@ -35,6 +37,8 @@ export function StatusBar({
   isStreaming,
   mode,
   onGoHome,
+  userEmail,
+  onLogout,
 }: Props) {
   const connected = isConnected && connectionStatus === 'connected'
   const connectionIcon = connected ? CheckCircle2 : connectionStatus === 'offline' ? CloudOff : Loader2
@@ -79,9 +83,25 @@ export function StatusBar({
         </motion.div>
       </AnimatePresence>
 
-      <div className={`connection-chip ${connected ? 'connected' : 'offline'}`}>
-        <ConnectionIcon size={14} className={connectionStatus === 'connecting' || connectionStatus === 'reconnecting' ? 'spin' : ''} />
-        <span>{CONNECTION_LABEL[connectionStatus]}</span>
+      <div className="status-right">
+        <div className={`connection-chip ${connected ? 'connected' : 'offline'}`}>
+          <ConnectionIcon size={14} className={connectionStatus === 'connecting' || connectionStatus === 'reconnecting' ? 'spin' : ''} />
+          <span>{CONNECTION_LABEL[connectionStatus]}</span>
+        </div>
+
+        {onLogout && (
+          <button
+            type="button"
+            className="logout-chip"
+            onClick={onLogout}
+            title={userEmail ? `Sair (${userEmail})` : 'Sair'}
+            aria-label="Sair da conta"
+          >
+            {userEmail && <span className="logout-email">{userEmail}</span>}
+            <LogOut size={14} aria-hidden="true" />
+            <span>Sair</span>
+          </button>
+        )}
       </div>
     </header>
   )
