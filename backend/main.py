@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 import config
+import db
 from logging_config import configure_logging, get_logger
 from routers import (
     applications,
@@ -36,14 +37,20 @@ async def lifespan(app: FastAPI):
     """Inicializa recursos na startup e limpa no shutdown."""
     # Garante que o diretório data/ existe (mesmo caminho usado para todo I/O)
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if config.STORAGE_BACKEND == "postgres":
+        db.init_pool()
+        db.ensure_schema()
     logger.info(
         "Backend startup concluido",
         extra={
             "event": "backend_startup",
             "data_dir": str(config.DATA_DIR),
+            "storage_backend": config.STORAGE_BACKEND,
         },
     )
     yield
+    if config.STORAGE_BACKEND == "postgres":
+        db.close_pool()
     logger.info("Backend shutdown iniciado", extra={"event": "backend_shutdown"})
 
 
@@ -150,4 +157,11 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 
 @app.get("/health")
 async def health():
-    return {"status": "online", "agent": "Maestro"}
+    payload: dict[str, Any] = {
+        "status": "online",
+        "agent": "Maestro",
+        "storage_backend": config.STORAGE_BACKEND,
+    }
+    if config.STORAGE_BACKEND == "postgres":
+        payload["database"] = db.db_healthcheck()
+    return payload

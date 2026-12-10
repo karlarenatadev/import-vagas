@@ -52,6 +52,12 @@ MAX_RESUME_UPLOAD_SIZE = 5 * 1024 * 1024
 # WebSocket
 WS_MAX_MESSAGE_CHARS = int(os.getenv("WS_MAX_MESSAGE_CHARS", "4000"))
 
+# Persistência / PostgreSQL
+STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "file").strip().lower() or "file"
+if STORAGE_BACKEND not in {"file", "postgres"}:
+    STORAGE_BACKEND = "file"
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
 # Logging estruturado
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 LOG_TO_FILE = os.getenv("LOG_TO_FILE", "false").lower() in {"1", "true", "yes", "on"}

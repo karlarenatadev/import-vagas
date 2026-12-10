@@ -9,6 +9,22 @@
 # Requer Docker Compose v2.24+ (sintaxe env_file.required).
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-import_vagas}
+      POSTGRES_USER: ${POSTGRES_USER:-import_vagas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace-with-postgres-password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-import_vagas} -d ${POSTGRES_DB:-import_vagas}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   backend:
     build:
       context: .
@@ -25,11 +41,18 @@ services:
       SKILLS_DIR: /app/skills
       LOG_DIR: /app/logs
       LOG_FILE: /app/logs/backend.log
+      # Persistência (Stage 1: 'file' por padrão; 'postgres' habilita PostgreSQL).
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-file}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://import_vagas:replace-with-postgres-password@postgres:5432/import_vagas}
     volumes:
-      # Persiste o estado local (perfil, currículo, match, PDI, sessões).
+      # Persiste o estado local (perfil, currículo, match, PDI, sessões) e logs.
       - backend-data:/app/data
+      - backend-logs:/app/logs
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
@@ -49,9 +72,10 @@ services:
       # Restringe o envsubst à nossa variável, preservando $host/$uri do Nginx.
       NGINX_ENVSUBST_FILTER: "^BACKEND_"
     ports:
-      - "8080:80"
+      - "${FRONTEND_PORT:-8080}:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     restart: unless-stopped
 
   # Mock server: respostas simuladas, sem necessidade de chaves de API.
@@ -67,4 +91,6 @@ services:
     restart: unless-stopped
 
 volumes:
+  postgres-data:
   backend-data:
+  backend-logs:
