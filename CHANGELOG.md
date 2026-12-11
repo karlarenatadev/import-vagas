@@ -45,6 +45,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Architecture Decision Records, scalability checklist (`docs/checklist.md`), and full project audit (`AUDITORIA_IMPORT_VAGAS.md`).
 
 #### Changed
+- **Documentation (`README.md`):**
+  - Refocused `README.md` on the platform's main objective, multi-agent architecture, technology stack (including PostgreSQL 16 and user-isolated authentication), and end-user usage guide.
+  - Removed local setup, execution, and self-hosting instructions (`git clone`, `pip`/`npm`, Docker, `.env`, and environment variable tables), as platform execution is handled exclusively by the developers.
 - **Frontend Readability & Sidebar (`frontend/src/index.css`):**
   - Widened the desktop left sidebar (`.sidebar` and `.profile-panel`) from `280px` to `320px`.
   - Scaled up base and small UI typography (`9px–15px` bumped to `12px–16px`) across the navigation menu, squad cards, pipeline cards, quiz, and chat components.
@@ -86,6 +89,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Registros de Decisão de Arquitetura (ADR), checklist de escalabilidade (`docs/checklist.md`) e auditoria completa do projeto (`AUDITORIA_IMPORT_VAGAS.md`).
 
 #### Alterado
+- **Documentação (`README.md`):**
+  - Redirecionado o `README.md` para o objetivo principal da plataforma, funcionamento da arquitetura multi-agente, stack tecnológica (incluindo PostgreSQL 16 e autenticação com isolamento por usuário) e guia de uso para o usuário final.
+  - Removidas as instruções de instalação, execução local, Docker, `.env` e tabela de variáveis de ambiente, já que a operação da plataforma compete exclusivamente aos desenvolvedores.
 - **Legibilidade e Menu Lateral do Frontend (`frontend/src/index.css`):**
   - Ampliada a largura da barra lateral esquerda em desktop (`.sidebar` e `.profile-panel`) de `280px` para `320px`.
   - Aumentada a escala tipográfica base e dos textos pequenos (`9px–15px` ajustados para `12px–16px`) em todo o menu de navegação, squad, esteira, quiz e chat.
